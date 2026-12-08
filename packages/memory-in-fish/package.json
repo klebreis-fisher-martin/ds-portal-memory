@@ -1,0 +1,57 @@
+{
+  "name": "memory-in-fish",
+  "version": "0.7.9",
+  "description": "Memory in Fish · 鱼忆 — 给 DSH 与 Coopanion 同一套分层、可读、可迁移的长期记忆：家族树、按需检索、纯 markdown 落盘。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "icon": "icon.svg",
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg"
+  ],
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.5"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "memory",
+    "agent-memory",
+    "long-term-memory",
+    "markdown",
+    "knowledge-graph",
+    "coopanion"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/klebreis-fisher-martin/ds-supermemory.git",
+    "directory": "packages/memory-in-fish"
+  },
+  "homepage": "https://github.com/klebreis-fisher-martin/ds-supermemory#readme",
+  "author": "klebreis-fisher-martin",
+  "bugs": {
+    "url": "https://github.com/klebreis-fisher-martin/ds-supermemory/issues"
+  }
+}

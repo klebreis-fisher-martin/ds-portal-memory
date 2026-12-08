@@ -1,0 +1,30 @@
+{
+  "name": "ds-supermemory",
+  "version": "0.7.9",
+  "private": true,
+  "description": "heart_in_fish — 看得见、调得动、不打架的长期记忆：DSH 插件 + Coopanion 桌宠共享同一份 markdown。",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "graph": "node packages/memory-in-fish/lib/cli.mjs graph --write",
+    "graph:check": "node packages/memory-in-fish/lib/cli.mjs graph --check",
+    "stats": "node packages/memory-in-fish/lib/cli.mjs stats",
+    "libraries": "node packages/memory-in-fish/lib/cli.mjs libraries"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/klebreis-fisher-martin/ds-supermemory.git"
+  },
+  "homepage": "https://github.com/klebreis-fisher-martin/ds-supermemory#readme",
+  "keywords": [
+    "dsh-plugin",
+    "memory",
+    "agent-memory",
+    "markdown",
+    "coopanion",
+    "desktop-pet"
+  ]
+}

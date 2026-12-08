@@ -1,0 +1,25 @@
+# 依赖与工具链（体积大、可重下）
+node_modules/
+models/
+runtime/bin/
+
+# 运行时产物
+var/graph/
+var/logs/
+var/backups/*
+!var/backups/*.sha256
+!var/backups/*-mtime.txt
+
+# 运行时密钥与审计日志（绝不入库）
+var/token.txt
+var/logs/
+var/api-log.jsonl
+var/session-cursor.json
+var/state.json
+var/settings.json
+
+# 本地环境
+.env
+*.local.md
+.DS_Store
+Thumbs.db

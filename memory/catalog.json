@@ -1,0 +1,62 @@
+{
+  "$comment": "库清单。path 相对 memory/。aliases 用于点名调用：用户消息里出现这些词时，检索可以划到该库。mode=editable 才可以写。",
+  "version": 2,
+  "root": {
+    "id": "memory",
+    "name": "Memory",
+    "description": "整个记忆体。下面按库分区，库之间软隔离，显式点名可穿透。"
+  },
+  "libraries": [
+    {
+      "id": "work",
+      "name": "Work",
+      "icon": "flask",
+      "color": "#3FB8A0",
+      "path": "libs/work",
+      "mode": "editable",
+      "description": "正式工作：项目、任务、排查记录、可复用的操作经验。",
+      "aliases": [
+        "工作",
+        "项目",
+        "任务",
+        "排查",
+        "work"
+      ],
+      "retention": "decay"
+    },
+    {
+      "id": "learn",
+      "name": "Learn",
+      "icon": "book",
+      "color": "#7FB3FF",
+      "path": "libs/learn",
+      "mode": "editable",
+      "description": "学习与作业：课程、练习、读书笔记。",
+      "aliases": [
+        "学习",
+        "课程",
+        "作业",
+        "笔记",
+        "learn"
+      ],
+      "retention": "decay"
+    },
+    {
+      "id": "life",
+      "name": "Life",
+      "icon": "leaf",
+      "color": "#FFB86B",
+      "path": "libs/life",
+      "mode": "editable",
+      "description": "生活与其他：日常、杂事、闲聊沉淀、个人偏好。",
+      "aliases": [
+        "生活",
+        "日常",
+        "杂事",
+        "偏好",
+        "life"
+      ],
+      "retention": "decay"
+    }
+  ]
+}
