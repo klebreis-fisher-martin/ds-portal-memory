@@ -1192,7 +1192,7 @@ window.__ModuleLoader__.load({
       {
         title: '注入',
         rows: [
-          { key: 'enabled', type: 'bool', title: '启用鱼的百川记忆记忆', desc: '总开关：关闭后不注入任何记忆路由，面板仍可浏览' },
+          { key: 'enabled', type: 'bool', title: '启用鱼的百川记忆', desc: '总开关：关闭后不注入任何记忆路由，面板仍可浏览' },
           { key: 'bootInjection', type: 'bool', title: '开机注入路由', desc: '每轮把「全局层 + 当前库」的目录注入上下文（不是正文）' },
           { key: 'retrievalInjection', type: 'bool', title: '点名跨库', desc: '只有消息里点到别的库的名字/别名，才展开那一支' },
           { key: 'maxChars', type: 'number', title: '注入预算（字符）', desc: '路由块的上限；超了先砍当前库条目' },
