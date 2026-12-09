@@ -125,10 +125,10 @@ Coopanion 的扩展体系里，这个库是一个 `kind: world` 的包：`E:\pro
 
 | 工具 | 调用的接口 |
 |---|---|
-| `fish_recall` | `GET /api/recall?q=&lib=&limit=` |
-| `fish_summary` | `GET /api/page?path=memory/libs/pet/summary/...` |
-| `fish_sessions` | `GET /api/sessions`（目录）/ `?day=`（正文） |
-| `fish_remember` | `POST /api/remember`（必须带 `X-Fish-Token`，令牌读自 `var/token.txt`） |
+| `portal_recall` | `GET /api/recall?q=&lib=&limit=` |
+| `portal_summary` | `GET /api/page?path=memory/libs/pet/summary/...` |
+| `portal_sessions` | `GET /api/sessions`（目录）/ `?day=`（正文） |
+| `portal_remember` | `POST /api/remember`（必须带 `X-Fish-Token`，令牌读自 `var/token.txt`） |
 
 - 安装/升级：改完源码后 `node scripts/install-coopanion-world.cjs` 只会写依赖与配置，**文件要手动同步**：
   `Copy-Item -Recurse -Force coopanion-world\* <extensions>\node_modules\cortico-world-fish-memory\`

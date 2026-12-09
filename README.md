@@ -128,6 +128,18 @@
 
 换客户端不改库结构：协议就是 [`docs/API.md`](docs/API.md) 里那几张表，页面格式就是 frontmatter + markdown。协议细节与各接口字段见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。
 
+## 命名约定
+
+这库有好几个名字，分清楚哪些是**品牌**、哪些是**接口**：
+
+| 层 | 现在的名字 | 会不会变 |
+|---|---|---|
+| 品牌 | 鱼的百川记忆 · DS-Portal-memory | 会，随心情改 |
+| 界面（DSH 侧栏 / 面板标题 / 桌宠 world 标签） | 鱼的百川记忆 | 跟着品牌走 |
+| 协议（插件包、world id、工具名、HTTP 前缀） | `memory-in-fish` · `fish-memory` · `portal_recall` / `portal_summary` / `portal_sessions` / `portal_remember` · `/heart_in_fish` | **不轻易改**——改协议名等于改接口 |
+
+一句话：**名字会换，接口不换**。所以品牌改过一次（鱼忆 → 鱼的百川记忆），但已经存下的令牌、配置里的 world id、桌宠记住的调用方式都还有效。旧工具名 `fish_*` 在 0.7.9 之后统一改成 `portal_*`，只改了一次，之后不再动。
+
 ## 快速开始（DSH）
 
 ```bash
@@ -163,10 +175,10 @@ curl http://127.0.0.1:43129/heart_in_fish/api/status
 
 | 工具 | 作用 | 走的接口 |
 |---|---|---|
-| `fish_recall` | 按关键词检索页面 | `GET /api/recall?q=&lib=&limit=` |
-| `fish_summary` | 取当期摘要 | `GET /api/page?path=…` |
-| `fish_sessions` | 翻对话时间线 | `GET /api/sessions[?day=]` |
-| `fish_remember` | 记一笔到候选区 | `POST /api/remember`（要令牌） |
+| `portal_recall` | 按关键词检索页面 | `GET /api/recall?q=&lib=&limit=` |
+| `portal_summary` | 取当期摘要 | `GET /api/page?path=…` |
+| `portal_sessions` | 翻对话时间线 | `GET /api/sessions[?day=]` |
+| `portal_remember` | 记一笔到候选区 | `POST /api/remember`（要令牌） |
 
 安装：
 

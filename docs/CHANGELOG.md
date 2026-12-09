@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [0.7.9] — 桌宠工具改名 portal_*
+
+- 桌宠侧四个工具由 `fish_recall / fish_summary / fish_sessions / fish_remember` 改为
+  **`portal_recall / portal_summary / portal_sessions / portal_remember`**，与品牌 `DS-Portal-memory` 对齐。
+- world id 仍是 `fish-memory`（改它会作废已有的 world 配置），插件包名仍是 `memory-in-fish`（改它会动到已装实例）。
+- 桌宠侧需要**完全退出 Coopanion（含托盘）再启动**才会重新注册工具；旧名字不再保留别名。
+- README 新增「命名约定」表：品牌 / 界面 / 协议三层，说明哪些会变、哪些不变。
+
 ## [未发布] — 更名：ds-portal-memory · 鱼的百川记忆
 
 - 仓库 / 品牌由 `ds-supermemory · 鱼忆` 更名为 **`ds-portal-memory` · 鱼的百川记忆**；GitHub 旧地址自动重定向。

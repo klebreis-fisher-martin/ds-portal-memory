@@ -117,7 +117,7 @@ curl http://127.0.0.1:43129/heart_in_fish/api/status
 
 - 面板五视图能开、能点、能搜
 - 插件详情页的简介是中文而不是乱码
-- 桌宠 `fish_recall` 能返回结果，`fish_remember` 能落 `inbox/`
+- 桌宠 `portal_recall` 能返回结果，`portal_remember` 能落 `inbox/`
 - `npm test` 全绿
 
 ## 8. 踩过的坑（别再来一次）

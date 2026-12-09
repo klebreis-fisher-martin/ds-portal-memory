@@ -6,10 +6,10 @@
  * 所以两边读的是同一份 markdown，不存在"各存一份"。
  *
  * 工具：
- *   fish_recall    检索记忆（标题/摘要/正文打分）
- *   fish_summary   读分层摘要（总览 / 某天 / 某月）
- *   fish_sessions  翻对话时间线（先目录，再某天原文）
- *   fish_remember  记一笔（写进 inbox 等整理，需令牌）
+ *   portal_recall    检索记忆（标题/摘要/正文打分）
+ *   portal_summary   读分层摘要（总览 / 某天 / 某月）
+ *   portal_sessions  翻对话时间线（先目录，再某天原文）
+ *   portal_remember  记一笔（写进 inbox 等整理，需令牌）
  *
  * 任何失败都返回一句人话，不抛异常——桌宠不该因为记忆服务没开就崩。
  */
@@ -98,7 +98,7 @@ class FishMemoryWorld {
     const zh = language !== 'en'
     const self = this
     return {
-      label: zh ? '鱼的百川记忆' : 'Memory in Fish',
+      label: zh ? '鱼的百川记忆' : 'DS-Portal-memory',
       lamps: {
         memory: zh ? '记忆库' : 'Library',
         online: zh ? '已连接' : 'connected',
@@ -161,11 +161,11 @@ class FishMemoryWorld {
     const self = this
     return [
       {
-        name: 'fish_recall',
+        name: 'portal_recall',
         description: [
           '在「鱼的百川记忆」记忆库里检索与当前话题相关的旧记忆（他过去的项目、偏好、决定、你说过的话）。',
           '当他说"你还记得…""之前那个…"、或者你要接上一件很久以前的事时用；不要用它在闲聊里硬找话题。',
-          '返回标题 + 摘要 + 文件路径；要细节就用 fish_summary 或让他自己在面板里翻。',
+          '返回标题 + 摘要 + 文件路径；要细节就用 portal_summary 或让他自己在面板里翻。',
         ].join(''),
         tags: ['memory'],
         parameters: {
@@ -189,7 +189,7 @@ class FishMemoryWorld {
           try {
             const data = await call(self.base, `/recall?q=${encodeURIComponent(q)}${lib ? `&lib=${encodeURIComponent(lib)}` : ''}&limit=${limit}`)
             const hits = (data && data.hits) || []
-            if (!hits.length) return `没找到和「${q}」相关的记忆。换个说法，或者用 fish_sessions 翻时间线。`
+            if (!hits.length) return `没找到和「${q}」相关的记忆。换个说法，或者用 portal_sessions 翻时间线。`
             const lines = hits.map((h, i) => {
               const where = `[${h.libraryName || h.library}]`
               const summary = h.summary || h.snippet || ''
@@ -202,10 +202,10 @@ class FishMemoryWorld {
         },
       },
       {
-        name: 'fish_summary',
+        name: 'portal_summary',
         description: [
           '读「鱼的百川记忆」的分层摘要：总览 / 某一天的摘要 / 某个月的摘要。',
-          '想知道"最近聊过什么""上个月都干了嘛"时用，比读原文省得多。原文用 fish_sessions 取。',
+          '想知道"最近聊过什么""上个月都干了嘛"时用，比读原文省得多。原文用 portal_sessions 取。',
         ].join(''),
         tags: ['memory'],
         parameters: {
@@ -241,7 +241,7 @@ class FishMemoryWorld {
         },
       },
       {
-        name: 'fish_sessions',
+        name: 'portal_sessions',
         description: [
           '翻你和他过去的原话时间线（按天归档）。不填 day 返回有哪些天；填 day 返回那天的原文。',
           '只有摘要不够、需要原话（他当时的语气、具体说法）时才用原文。',
@@ -272,7 +272,7 @@ class FishMemoryWorld {
         },
       },
       {
-        name: 'fish_remember',
+        name: 'portal_remember',
         description: [
           '把一件值得记住的事写进「鱼的百川记忆」的待整理区（不会直接改已有记忆页，DSH 那边整理后才算正式记忆）。',
           '适合：他明确说"记住这个"、一件长期有用的事实、一次决定的原因。不适合：闲聊、重复、模板话。',
@@ -326,10 +326,10 @@ export const FISH_MEMORY_WORLD = {
   create: (ctx = {}) => new FishMemoryWorld({ cfg: ctx.cfg || {} }),
   describe: {
     tools: [
-      { name: 'fish_recall', description: { zh: '检索鱼的百川记忆里的旧记忆。', en: 'Search the fish memory library.' } },
-      { name: 'fish_summary', description: { zh: '读分层摘要（总览/日/月）。', en: 'Read layered summaries.' } },
-      { name: 'fish_sessions', description: { zh: '翻过去的对话时间线。', en: 'Browse past conversation timeline.' } },
-      { name: 'fish_remember', description: { zh: '把一件事写进待整理记忆。', en: 'Write a note into the memory inbox.' } },
+      { name: 'portal_recall', description: { zh: '检索鱼的百川记忆里的旧记忆。', en: 'Search the DS-Portal-memory library.' } },
+      { name: 'portal_summary', description: { zh: '读分层摘要（总览/日/月）。', en: 'Read layered summaries.' } },
+      { name: 'portal_sessions', description: { zh: '翻过去的对话时间线。', en: 'Browse past conversation timeline.' } },
+      { name: 'portal_remember', description: { zh: '把一件事写进待整理记忆。', en: 'Write a note into the memory inbox.' } },
     ],
     events: [],
   },
