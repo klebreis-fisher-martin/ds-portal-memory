@@ -1,8 +1,8 @@
 {
-  "name": "ds-supermemory",
+  "name": "ds-portal-memory",
   "version": "0.7.9",
   "private": true,
-  "description": "heart_in_fish — 看得见、调得动、不打架的长期记忆：DSH 插件 + Coopanion 桌宠共享同一份 markdown。",
+  "description": "DS-Portal-memory（鱼的百川记忆）— 一份纯 markdown 的长期记忆：DSH 插件、Coopanion 桌宠，以及任何能读文件或说 HTTP 的 agent 共用。",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -16,9 +16,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/klebreis-fisher-martin/ds-supermemory.git"
+    "url": "git+https://github.com/klebreis-fisher-martin/ds-portal-memory.git"
   },
-  "homepage": "https://github.com/klebreis-fisher-martin/ds-supermemory#readme",
+  "homepage": "https://github.com/klebreis-fisher-martin/ds-portal-memory#readme",
   "keywords": [
     "dsh-plugin",
     "memory",

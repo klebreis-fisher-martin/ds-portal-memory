@@ -47,7 +47,7 @@ window.__ModuleLoader__.load({
 
 ## 本次实测（memory-in-fish 探针）
 
-- `plugin_manager install_bundle target=file:E:\projects\ds-supermemory\plugin` → `stage=enable, application=applied`，无需重启。
+- `plugin_manager install_bundle target=file:E:\projects\ds-portal-memory\plugin` → `stage=enable, application=applied`，无需重启。
 - 宿主半边立即生效：`GET http://127.0.0.1:43129/heart_in_fish/api/status` → `{"ok":true,"plugin":"memory-in-fish","version":"0.1.0","libraries":6,"nodes":28,"edges":58,"crossEdges":9}`。
 - 客户端半边（边栏那一行）需要网页重新加载后才会被模块加载器取到；未验证部分：边栏是否显示、样式是否跟随主题。
 
@@ -55,7 +55,7 @@ window.__ModuleLoader__.load({
 
 | 风险 | 表现 | 回退 |
 |---|---|---|
-| 座位名改版（`sidebar.panellist`/`main` 改名） | 边栏没有"鱼忆" | 降级到独立本地页 `127.0.0.1:43129/heart_in_fish/` |
+| 座位名改版（`sidebar.panellist`/`main` 改名） | 边栏没有"鱼的百川记忆" | 降级到独立本地页 `127.0.0.1:43129/heart_in_fish/` |
 | 客户端模块格式改版（`__ModuleLoader__` 变） | 控制台报错、页面白屏 | 同上，先 `disabled: true` 关掉 |
 | 主题变量不同 | 颜色不对 | 用 `currentColor` + 中性 rgba，不写死主题色 |
 

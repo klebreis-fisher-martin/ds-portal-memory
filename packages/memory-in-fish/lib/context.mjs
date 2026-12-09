@@ -1,4 +1,4 @@
-// 鱼忆 · 上下文装配（P4 调用层）
+// 鱼的百川记忆 · 上下文装配（P4 调用层）
 //
 // 目标：把「记忆目录」而不是「记忆内容」塞进上下文——路由给模型，正文按需 read。
 // 规则：
@@ -150,7 +150,7 @@ export function buildContext(root, options = {}) {
   }
 
   const header = [
-    '## 记忆路由（memory-in-fish · 鱼忆）',
+    '## 记忆路由（memory-in-fish · 鱼的百川记忆）',
     `状态：开启｜当前库：${active.name}（${active.id}）`,
     '这里是**目录不是内容**：要细节就用 read 打开上面的路径；没有点名的库不要展开。',
     `库清单：${libraries.map((l) => `${l.id}=${l.name}`).join('；')}`,

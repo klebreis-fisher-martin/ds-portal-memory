@@ -2,7 +2,7 @@
   "name": "cortico-world-fish-memory",
   "version": "0.2.1",
   "type": "module",
-  "description": "把 Coopanion 桌宠接到 DSH 的「鱼忆」记忆库：检索、摘要、时间线、记一笔，全部走本机 HTTP，与 DSH 共用同一份 markdown。",
+  "description": "把 Coopanion 桌宠接到 DSH 的「鱼的百川记忆」记忆库：检索、摘要、时间线、记一笔，全部走本机 HTTP，与 DSH 共用同一份 markdown。",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -18,7 +18,7 @@
   "cortico": {
     "kind": "world",
     "api": 6,
-    "displayName": "鱼忆记忆库",
+    "displayName": "鱼的百川记忆",
     "webUiClient": "dist/webui.js",
     "tags": [
       "companion",
@@ -32,9 +32,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/klebreis-fisher-martin/ds-supermemory.git",
+    "url": "git+https://github.com/klebreis-fisher-martin/ds-portal-memory.git",
     "directory": "coopanion-world"
   },
-  "homepage": "https://github.com/klebreis-fisher-martin/ds-supermemory#coopanion",
+  "homepage": "https://github.com/klebreis-fisher-martin/ds-portal-memory#coopanion",
   "author": "klebreis-fisher-martin"
 }

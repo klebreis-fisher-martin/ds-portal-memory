@@ -21,7 +21,7 @@ heart_in_fish/
 
 ```powershell
 # 1) 先在 GitHub 网页建空仓库（不要勾 README / .gitignore / LICENSE）
-cd E:\projects\ds-supermemory
+cd E:\projects\ds-portal-memory
 git remote add origin https://github.com/<你的账号>/heart_in_fish.git
 git add -A
 git commit -m "chore: 发布准备（README / LICENSE / 图标 / 目录结构）"
@@ -44,7 +44,7 @@ git push -u origin main
 不发 npm 时，用 Release 附件提供预构建 tarball，市场会展示"下载安装"而不是"从源码构建"：
 
 ```powershell
-cd E:\projects\ds-supermemory\packages\memory-in-fish
+cd E:\projects\ds-portal-memory\packages\memory-in-fish
 npm pack                       # 产出 memory-in-fish-0.7.9.tgz
 ```
 
@@ -68,9 +68,9 @@ tarball: https://github.com/<账号>/heart_in_fish/releases/download/v0.7.9/memo
 ```powershell
 git clone https://github.com/<你的账号>/awesome-dsh-plugin.git
 cd awesome-dsh-plugin
-Copy-Item E:\projects\ds-supermemory\docs\market\klebreis-fisher-martin__heart_in_fish.yml data\plugins\
+Copy-Item E:\projects\ds-portal-memory\docs\market\klebreis-fisher-martin__ds-portal-memory.yml data\plugins\
 git checkout -b add-heart-in-fish
-git add data/plugins/klebreis-fisher-martin__heart_in_fish.yml
+git add data/plugins/klebreis-fisher-martin__ds-portal-memory.yml
 git commit -m "Add klebreis-fisher-martin/heart_in_fish"
 git push -u origin add-heart-in-fish
 ```
@@ -90,7 +90,7 @@ git push -u origin add-heart-in-fish
 
 `memory/` 是你的真实记忆（人名、项目、聊天记录）。默认**不该**进公开仓库。两种做法：
 
-- **A（推荐）**：仓库里只放结构示例 `memory/` 的骨架 + 一两页 demo；真实库留在本机 `E:\projects\ds-supermemory\memory`。
+- **A（推荐）**：仓库里只放结构示例 `memory/` 的骨架 + 一两页 demo；真实库留在本机 `E:\projects\ds-portal-memory\memory`。
   插件通过 `dsh` 设置里的"数据根目录"指向任意路径，不依赖仓库位置。
 - **B**：仓库私有，`dsh plugin add` 只解析包里被 `files` 列出的文件，记忆库不会被安装。
 
@@ -102,7 +102,7 @@ git push -u origin add-heart-in-fish
 `coopanion-world/` 是 `cortico-world-fish-memory`，和 DSH 插件不同生态：
 
 ```powershell
-cd E:\projects\ds-supermemory\coopanion-world
+cd E:\projects\ds-portal-memory\coopanion-world
 npm publish --dry-run      # 确认 files 里带 src/ dist/ README.md
 ```
 

@@ -18,7 +18,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // 工程根解析：插件被复制/链接到 profile 的 node_modules 时，`lib/` 已不在工程内，
 // 因此不能只靠相对路径。优先级：环境变量 > 相对路径（须含 memory/catalog.json）> 默认工程路径。
-const DEFAULT_ROOT = path.join(os.homedir(), 'ds-supermemory');
+const DEFAULT_ROOT = path.join(os.homedir(), 'ds-portal-memory');
 function resolveProjectRoot() {
   const envRoot = process.env.HEART_IN_FISH_ROOT;
   if (envRoot) return path.resolve(envRoot);

@@ -20,7 +20,7 @@ Invoke-RestMethod http://127.0.0.1:43129/heart_in_fish/libraries
 
 | 东西 | 路径 |
 |---|---|
-| 工程根 | `E:\projects\ds-supermemory` |
+| 工程根 | `E:\projects\ds-portal-memory` |
 | 计划书 / 进度 | `docs\PLAN.md` |
 | 新记忆库 | `memory\`（`catalog.json` + `libs\`） |
 | 旧记忆库（只读） | `%USERPROFILE%\.memory` |
@@ -33,7 +33,7 @@ Invoke-RestMethod http://127.0.0.1:43129/heart_in_fish/libraries
 ## 2. 重扫记忆（P1 之后）
 
 ```powershell
-cd E:\projects\ds-supermemory
+cd E:\projects\ds-portal-memory
 node plugin\lib\cli.mjs graph --check     # 只统计，不落盘
 node plugin\lib\cli.mjs graph --write     # 写 var\graph\graph.json
 ```
@@ -43,12 +43,12 @@ node plugin\lib\cli.mjs graph --write     # 写 var\graph\graph.json
 
 ```powershell
 # 起模型服务（后台，占 43130）
-Start-Process -FilePath E:\projects\ds-supermemory\models\llama-server.exe `
-  -ArgumentList '-m','E:\projects\ds-supermemory\models\Qwen3-4B-Instruct-2507-Q4_K_M.gguf','--host','127.0.0.1','--port','43130','-ngl','99','--ctx-size','8192' `
+Start-Process -FilePath E:\projects\ds-portal-memory\models\llama-server.exe `
+  -ArgumentList '-m','E:\projects\ds-portal-memory\models\Qwen3-4B-Instruct-2507-Q4_K_M.gguf','--host','127.0.0.1','--port','43130','-ngl','99','--ctx-size','8192' `
   -WindowStyle Hidden
 
 # 起转译服务（占 43131）
-cd E:\projects\ds-supermemory\runtime
+cd E:\projects\ds-portal-memory\runtime
 node translate-server.mjs
 
 # 自检
@@ -62,7 +62,7 @@ Invoke-RestMethod http://127.0.0.1:43131/health
 | 层级 | 操作 |
 |---|---|
 | 只回退插件 | 在 profile `package.json` 的 `dsh.profile.bundles` 里删掉 `dsh-plugin-memory-in-fish` 行，重启 DSH |
-| 回退到动手前 | 删 `E:\projects\ds-supermemory\plugin`、`runtime`，保留 `docs` 和 `memory` |
+| 回退到动手前 | 删 `E:\projects\ds-portal-memory\plugin`、`runtime`，保留 `docs` 和 `memory` |
 | 回退一切 | 旧库在 `%USERPROFILE%\.memory` 或 `var\backups\memory-20261205`，与本工程无耦合 |
 | 核对旧库未被改 | `Get-FileHash` 对比 `var\backups\memory-20261205-source.sha256` |
 

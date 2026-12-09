@@ -1,14 +1,14 @@
 # 跨端记忆接口（Coopanion ↔ DSH）
 
 > 给"桌宠那一侧"看的契约。DSH 侧由 `memory-in-fish` 插件提供，地址跟随 DSH 实际监听端口（当前 `http://127.0.0.1:43129`）。
-> 数据本体是 `E:\projects\ds-supermemory\memory\` 下的 markdown —— 接口只是读写它的一个薄层，双方看到的是**同一份文件**，不存在"两边各存一份"。
+> 数据本体是 `E:\projects\ds-portal-memory\memory\` 下的 markdown —— 接口只是读写它的一个薄层，双方看到的是**同一份文件**，不存在"两边各存一份"。
 
 ## 0. 令牌
 
 写入需要令牌，读取不需要。
 
 ```text
-E:\projects\ds-supermemory\var\token.txt     # 首次调用 /api/remember 时自动生成，32 位十六进制
+E:\projects\ds-portal-memory\var\token.txt     # 首次调用 /api/remember 时自动生成，32 位十六进制
 ```
 
 请求头：`x-fish-token: <token>`。令牌等同写权限，别放进日志或截图。
@@ -63,7 +63,7 @@ content-type: application/json
 
 ```json
 { "ok": true, "library": "life", "rel": "inbox/20261205-180530-今天走了-8000-步.md",
-  "path": "E:\\projects\\ds-supermemory\\memory\\libs\\life\\inbox\\…md", "chars": 22 }
+  "path": "E:\\projects\\ds-portal-memory\\memory\\libs\\life\\inbox\\…md", "chars": 22 }
 ```
 
 约束（都是硬校验，失败返回 400）：
@@ -94,7 +94,7 @@ Node 侧最小实现（Coopanion 的扩展里也能直接用）：
 
 ```js
 const base = 'http://127.0.0.1:43129'
-const token = require('node:fs').readFileSync('E:/projects/ds-supermemory/var/token.txt', 'utf8').trim()
+const token = require('node:fs').readFileSync('E:/projects/ds-portal-memory/var/token.txt', 'utf8').trim()
 
 async function recall(q, lib) {
   const u = new URL(base + '/heart_in_fish/api/recall')
@@ -118,7 +118,7 @@ async function remember(library, title, text) {
 
 ## 6. 桌宠侧接入（cortico-world-fish-memory）
 
-Coopanion 的扩展体系里，这个库是一个 `kind: world` 的包：`E:\projects\ds-supermemory\coopanion-world`，
+Coopanion 的扩展体系里，这个库是一个 `kind: world` 的包：`E:\projects\ds-portal-memory\coopanion-world`，
 安装副本在 `E:\deepseek\Coopanion\data\extensions\node_modules\cortico-world-fish-memory`。
 
 她拿到的四个工具，全部通过 HTTP 打本机接口（**不直接读写文件**，因此与 DSH 共用同一份 markdown）：

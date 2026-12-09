@@ -1,4 +1,4 @@
-# memory-in-fish · 鱼忆
+# memory-in-fish · 鱼的百川记忆
 
 看得见、调得动、不打架的长期记忆（DSH 插件端）。
 

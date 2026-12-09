@@ -1,10 +1,16 @@
 # CHANGELOG
 
+## [未发布] — 更名：ds-portal-memory · 鱼的百川记忆
+
+- 仓库 / 品牌由 `ds-supermemory · 鱼忆` 更名为 **`ds-portal-memory` · 鱼的百川记忆**；GitHub 旧地址自动重定向。
+- README 增加「不只接 DSH：任何 agent 都能用」：磁盘直读 / HTTP / CLI 三条接入路径，强调没有同步层。
+- 包 id 仍是 `memory-in-fish`、HTTP 前缀仍是 `/heart_in_fish`（改这两个会动到已装实例与桌宠配置，留到单独一步）。
+
 ## [0.7.9 / world 0.2.1] — 2026-12-09 发布准备：修乱码、迁目录、补 README/许可证
 
 - **修插件介绍乱码**：`package.json` 的 description 曾被 PowerShell 按 ANSI 读写两次，变成
   `Memory in Fish 路 楸煎繂…`。改为正常中文，并补齐 `repository` / `homepage` / `keywords` / `author` / `bugs`。
-  根 `package.json`、`coopanion-world/package.json` 的同类乱码一并修掉，world 的 `cortico.displayName` 改为「鱼忆记忆库」。
+  根 `package.json`、`coopanion-world/package.json` 的同类乱码一并修掉，world 的 `cortico.displayName` 改为「鱼的百川记忆」。
 - **目录结构迁移**：`plugin/` → `packages/memory-in-fish/`。原因是 DSH 插件市场 CI 只从根或
   `packages/` `plugins/` `apps/` 子包读取 `dsh.bundle`，单数 `plugin/` 会被跳过，收录会被拒。
   同步更新了 `package.json` 脚本、`scripts/*.mjs`、`tests/*.test.mjs` 里的路径；历史文档（CHANGELOG/WORKLOG）按原样保留。
@@ -247,7 +253,7 @@
 3. 视觉：HUD `LINK` 呼吸灯与数字辉光；图谱网格缓慢漂移、自上而下扫描线、canvas 同心环 + 36 格旋转刻度、悬停关系边辉光、`salience=1` 节点常显标题；全局四角取景框、卡片浮起阴影、开关发光。
 4. 测试辅助：`exports.__dev`（只给本地冒烟用）+ `var/render-smoke.cjs`（假 React + 假 window，直接跑三个视图的渲染色）。
 
-**为什么**：用户反馈点进「鱼忆」全空白；同时要求「做不到全动态，至少看起来很炫酷」。
+**为什么**：用户反馈点进「鱼的百川记忆」全空白；同时要求「做不到全动态，至少看起来很炫酷」。
 
 **验证证据**：`node --check plugin/client.js` 通过；`node var/render-smoke.cjs` → `GraphView / SettingsView / FishPanel / ErrorBoundary` 全部 `ok`；`npm test` → 34 pass；`/api/status` 仍报 0.4.0（宿主进程未重启，属预期）。
 
@@ -331,7 +337,7 @@
 
 **做了什么**
 
-1. 建立工程根 `E:\projects\ds-supermemory\`，目录：`docs\`、`plugin\{lib,client,skills}`、`runtime\{prompts,scorer}`、`models\`、`memory\{global,libs\{life,singlecell,game,calendar,_archive}}`、`var\{graph,logs,backups}`、`tests\`。
+1. 建立工程根 `E:\projects\ds-portal-memory\`，目录：`docs\`、`plugin\{lib,client,skills}`、`runtime\{prompts,scorer}`、`models\`、`memory\{global,libs\{life,singlecell,game,calendar,_archive}}`、`var\{graph,logs,backups}`、`tests\`。
 2. 旧记忆库快照：`%USERPROFILE%\.memory` → `var\backups\memory-20261205\`。
 3. 写两份决策记录：`ADR-001-readonly-first.md`、`ADR-002-naming-and-layout.md`；`ARCHITECTURE.md` 初稿；`RUNBOOK.md`、`HANDOFF.md`。
 4. `.gitignore` 排除 `models/`、`var/graph/`、`var/logs/`、`var/backups/`、`node_modules/`。
@@ -427,9 +433,9 @@ P2 的实质工作：在当前 DSH 0.2.2-rc.5 上做最小客户端插件探针�
 1. 反推 `@linxin666/dsh-client-ui-skill-explorer@0.4.4` 的客户端注册方式，确认两个座位：`sidebar.panellist`（左边栏一行）+ `main`（主区域页面），都用 `ctx.slots.inject` 包裹（座位不存在时静默跳过，不会让启动失败）。记录于 `docs/RECON-CLIENT-SLOTS.md`。
 2. 新建插件包 `plugin/`（包名 `memory-in-fish`，版本 0.1.0）：
    - `index.js`：宿主半边，只暴露两个只读路由 `/heart_in_fish/api/status` 与 `/heart_in_fish/api/graph`，读 `var/graph/graph.json`，不写任何文件。
-   - `client.js`：客户端半边，手写 `window.__ModuleLoader__.load` 模块（无需构建），注册边栏"鱼忆"+ 面板。
+   - `client.js`：客户端半边，手写 `window.__ModuleLoader__.load` 模块（无需构建），注册边栏"鱼的百川记忆"+ 面板。
    - 面板具备：家族树视图（库卡片 → 条目，圆点大小=salience，颜色=库色）、分层视图（L0–L3 各自页数与 KB）、搜索过滤、显示跨库关联开关、重新扫描、右侧详情抽屉（摘要/层/热度/最后访问/大小/出入边/跨库引用）。
-3. 安装：`plugin_manager install_bundle file:E:\projects\ds-supermemory\plugin` → `application: applied`，**无需重启**。
+3. 安装：`plugin_manager install_bundle file:E:\projects\ds-portal-memory\plugin` → `application: applied`，**无需重启**。
 
 **验证证据**
 
@@ -438,7 +444,7 @@ P2 的实质工作：在当前 DSH 0.2.2-rc.5 上做最小客户端插件探针�
 
 **未验证**
 
-- 边栏是否出现"鱼忆"、面板样式是否符合深色主题——需要网页重新加载后人工确认（客户端模块在页面加载时装配，宿主半边可热生效但客户端不会自动插入运行中的页面）。
+- 边栏是否出现"鱼的百川记忆"、面板样式是否符合深色主题——需要网页重新加载后人工确认（客户端模块在页面加载时装配，宿主半边可热生效但客户端不会自动插入运行中的页面）。
 
 **回退**
 
@@ -489,7 +495,7 @@ P2 的实质工作：在当前 DSH 0.2.2-rc.5 上做最小客户端插件探针�
 - `files` 增加 `"lib"`；版本 0.2.0 → 0.2.1。
 - 安装后复查：安装目录有 `lib/{cli,graph,library-ops,store}.mjs`；`node --input-type=module -e "import('./index.js')"`
   smoke test 返回 `import-ok memory-in-fish`；`npm test` 18 pass。
-- profile `package.json` 改为 `link:E:/projects/ds-supermemory/plugin`（依赖 + pnpm override + bundles 行），
+- profile `package.json` 改为 `link:E:/projects/ds-portal-memory/plugin`（依赖 + pnpm override + bundles 行），
   这样以后改源码不用重装，重启即生效。
 - 安装/移除过程中的 `already-installed`、`remove_bundle` 只 staged 到重启，都记录在案。
 

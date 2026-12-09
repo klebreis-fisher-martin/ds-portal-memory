@@ -1,7 +1,0 @@
-url: https://github.com/klebreis-fisher-martin/ds-supermemory
-name: klebreis-fisher-martin/ds-supermemory
-category: memory
-description:
-  en: Turns a folder of markdown memory pages into a layered, searchable graph inside DSH and shares the same files with a Coopanion desktop pet over localhost.
-  zh: 把一柜子 markdown 记忆页拆成分层、可检索的图谱放进 DSH，并与 Coopanion 桌宠通过本机接口共用同一批文件。
-icon: https://raw.githubusercontent.com/klebreis-fisher-martin/ds-supermemory/main/docs/images/icon.png

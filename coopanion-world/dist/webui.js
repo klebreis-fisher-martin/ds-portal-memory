@@ -13,7 +13,7 @@
 
 const TEXT = {
   zh: {
-    title: '鱼忆记忆库',
+    title: '鱼的百川记忆',
     desc: 'DSH 与桌宠共用的一份记忆。这里只读：看得到库、页数和体检结果。',
     loading: '读取中…',
     offline: '连不上 DSH 的记忆服务。先确认 DSH 开着、端口 43129 通。',

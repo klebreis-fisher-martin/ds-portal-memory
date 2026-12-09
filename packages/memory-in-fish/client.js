@@ -1,7 +1,7 @@
-// Memory in Fish · 鱼忆 — client half (read-only family tree probe).
+// DS-Portal-memory · 鱼的百川记忆 — client half (read-only family tree probe).
 //
 // 注册两个座位：
-//   sidebar.panellist → 左侧边栏的一行入口（“鱼忆”）
+//   sidebar.panellist → 左侧边栏的一行入口（“鱼的百川记忆”）
 //   main              → 点开后显示的面板页面
 //
 // 数据来自宿主半边的 /heart_in_fish/api/graph（只读 JSON）。
@@ -1192,7 +1192,7 @@ window.__ModuleLoader__.load({
       {
         title: '注入',
         rows: [
-          { key: 'enabled', type: 'bool', title: '启用鱼忆记忆', desc: '总开关：关闭后不注入任何记忆路由，面板仍可浏览' },
+          { key: 'enabled', type: 'bool', title: '启用鱼的百川记忆记忆', desc: '总开关：关闭后不注入任何记忆路由，面板仍可浏览' },
           { key: 'bootInjection', type: 'bool', title: '开机注入路由', desc: '每轮把「全局层 + 当前库」的目录注入上下文（不是正文）' },
           { key: 'retrievalInjection', type: 'bool', title: '点名跨库', desc: '只有消息里点到别的库的名字/别名，才展开那一支' },
           { key: 'maxChars', type: 'number', title: '注入预算（字符）', desc: '路由块的上限；超了先砍当前库条目' },
@@ -1700,7 +1700,7 @@ window.__ModuleLoader__.load({
           'div',
           { className: 'mif-bar' },
           h(FishIcon, { size: 18 }),
-          h('span', { className: 'mif-title' }, 'Memory in Fish · 鱼忆'),
+          h('span', { className: 'mif-title' }, 'DS-Portal-memory · 鱼的百川记忆'),
           h('label', { className: 'mif-toggle' },
             h('input', {
               type: 'checkbox',
@@ -1816,7 +1816,7 @@ window.__ModuleLoader__.load({
       disposers.push(
         slots.inject('sidebar.panellist', () =>
           slots.register(
-            { name: 'sidebar.panellist', id: PANEL_ID, order: 30, label: () => '鱼忆' },
+            { name: 'sidebar.panellist', id: PANEL_ID, order: 30, label: () => '鱼的百川记忆' },
             FishIcon,
           ),
         ),

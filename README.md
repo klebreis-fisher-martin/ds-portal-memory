@@ -1,8 +1,8 @@
-# ds-supermemory · 鱼忆
+# ds-portal-memory · 鱼的百川记忆
 
 > 看得见、调得动、不打架的长期记忆。
-> A human-readable long-term memory for DSH — shared, verbatim, and never a black box.
-> 包名 `memory-in-fish`，仓库名 `ds-supermemory`。
+> A human-readable long-term memory for DSH and Coopanion — and for **any other agent** that can read files or speak HTTP.
+> 包名 `memory-in-fish`，仓库名 `ds-portal-memory`。
 
 <p align="center">
   <img src="docs/images/architecture.png" alt="heart_in_fish 架构：DSH 插件与 Coopanion 桌宠共用同一份 markdown 记忆" width="900">
@@ -29,6 +29,21 @@
 
 > 起因很朴素：记忆应该是能被人看见、能直接读、能 `git diff` 的东西。把一整柜子记忆藏进向量库和黑盒索引里，坏了没人修，换人也看不懂。
 
+## 不只接 DSH：任何 agent 都能用
+
+这库本体是**一个目录 + 一个 loopback HTTP 服务**，DSH 插件只是它的第一个客户端。所以「换一个 AI 软件」不等于「重建记忆」——按对方的能力挑一种接法：
+
+| 接法 | 适合谁 | 从哪里开始 |
+|---|---|---|
+| 磁盘直读 | 能读写本地文件的 agent（Claude Code、Codex CLI、Cursor、自建脚本……） | 读 `memory/catalog.json` → 各库 `index.md` 路由 → 钻页；写回只进 `inbox/` |
+| HTTP | 只会发请求的 agent / 别的语言写的程序 | `GET /api/status` 探活 → `/api/recall?q=` 检索 → `/api/page?path=` 读原文 → `POST /api/remember` 写候选（带 `x-fish-token`） |
+| CLI | 要批量导入、校验、迁移 | `node packages/memory-in-fish/lib/cli.mjs libraries / graph / stats / recall` |
+
+换客户端不改库结构：协议就是 [`docs/API.md`](docs/API.md) 里那几张表，页面格式就是 frontmatter + markdown。
+
+关键在于**没有同步层**。DSH 插件、Coopanion 桌宠、你新接的那个 agent，读写的是同一批文件——不存在「A 记得、B 不记得」，也不存在两边合并冲突。多个 agent 同时写也不会打架：写入先进 `inbox/` 候选区，正式页仍由人（或指定的整理者）落定。
+
+
 ## 为什么不是又一个「套壳 RAG」
 
 | 常见做法 | 这里的做法 |
@@ -52,7 +67,7 @@
 
 ```bash
 # 从本地目录安装（开发）
-dsh plugin --profile desktop add link:E:\projects\ds-supermemory\packages\memory-in-fish
+dsh plugin --profile desktop add link:E:\projects\ds-portal-memory\packages\memory-in-fish
 ```
 
 装完**完全退出** DSH Desktop 再启动（bundle 行要重启才挂载），侧栏会出现 `memory-in-fish` 面板：

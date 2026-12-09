@@ -1,5 +1,5 @@
 /**
- * cortico-world-fish-memory — 让 Coopanion 桌宠读写 DSH 的「鱼忆」记忆库。
+ * cortico-world-fish-memory — 让 Coopanion 桌宠读写 DSH 的「鱼的百川记忆」记忆库。
  *
  * 设计：她**不直接碰文件**，只走 loopback HTTP。
  * DSH 侧的 memory-in-fish 插件把库暴露成 /heart_in_fish/api/*，
@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs'
 
 const DEFAULT_BASE = 'http://127.0.0.1:43129/heart_in_fish/api'
-const DEFAULT_TOKEN_PATH = 'E:\\projects\\ds-supermemory\\var\\token.txt'
+const DEFAULT_TOKEN_PATH = 'E:\\projects\\ds-portal-memory\\var\\token.txt'
 const TIMEOUT_MS = 5000
 const MAX_CHARS = 4000
 
@@ -66,7 +66,7 @@ class FishMemoryWorld {
     this.opts = opts
     // 框架会校验：实例的 id 必须与 WorldDefinition.id 一致，否则世界判为不可用
     this.id = 'fish-memory'
-    this.label = '鱼忆记忆库'
+    this.label = '鱼的百川记忆'
   }
 
   get base() {
@@ -98,7 +98,7 @@ class FishMemoryWorld {
     const zh = language !== 'en'
     const self = this
     return {
-      label: zh ? '鱼忆记忆库' : 'Memory in Fish',
+      label: zh ? '鱼的百川记忆' : 'Memory in Fish',
       lamps: {
         memory: zh ? '记忆库' : 'Library',
         online: zh ? '已连接' : 'connected',
@@ -163,7 +163,7 @@ class FishMemoryWorld {
       {
         name: 'fish_recall',
         description: [
-          '在「鱼忆」记忆库里检索与当前话题相关的旧记忆（他过去的项目、偏好、决定、你说过的话）。',
+          '在「鱼的百川记忆」记忆库里检索与当前话题相关的旧记忆（他过去的项目、偏好、决定、你说过的话）。',
           '当他说"你还记得…""之前那个…"、或者你要接上一件很久以前的事时用；不要用它在闲聊里硬找话题。',
           '返回标题 + 摘要 + 文件路径；要细节就用 fish_summary 或让他自己在面板里翻。',
         ].join(''),
@@ -204,7 +204,7 @@ class FishMemoryWorld {
       {
         name: 'fish_summary',
         description: [
-          '读「鱼忆」的分层摘要：总览 / 某一天的摘要 / 某个月的摘要。',
+          '读「鱼的百川记忆」的分层摘要：总览 / 某一天的摘要 / 某个月的摘要。',
           '想知道"最近聊过什么""上个月都干了嘛"时用，比读原文省得多。原文用 fish_sessions 取。',
         ].join(''),
         tags: ['memory'],
@@ -274,7 +274,7 @@ class FishMemoryWorld {
       {
         name: 'fish_remember',
         description: [
-          '把一件值得记住的事写进「鱼忆」的待整理区（不会直接改已有记忆页，DSH 那边整理后才算正式记忆）。',
+          '把一件值得记住的事写进「鱼的百川记忆」的待整理区（不会直接改已有记忆页，DSH 那边整理后才算正式记忆）。',
           '适合：他明确说"记住这个"、一件长期有用的事实、一次决定的原因。不适合：闲聊、重复、模板话。',
         ].join(''),
         tags: ['memory'],
@@ -317,7 +317,7 @@ class FishMemoryWorld {
 
 export const FISH_MEMORY_WORLD = {
   id: 'fish-memory',
-  label: '鱼忆记忆库',
+  label: '鱼的百川记忆',
   defaults: () => ({
     enabled: true,
     baseUrl: DEFAULT_BASE,
@@ -326,7 +326,7 @@ export const FISH_MEMORY_WORLD = {
   create: (ctx = {}) => new FishMemoryWorld({ cfg: ctx.cfg || {} }),
   describe: {
     tools: [
-      { name: 'fish_recall', description: { zh: '检索鱼忆记忆库里的旧记忆。', en: 'Search the fish memory library.' } },
+      { name: 'fish_recall', description: { zh: '检索鱼的百川记忆里的旧记忆。', en: 'Search the fish memory library.' } },
       { name: 'fish_summary', description: { zh: '读分层摘要（总览/日/月）。', en: 'Read layered summaries.' } },
       { name: 'fish_sessions', description: { zh: '翻过去的对话时间线。', en: 'Browse past conversation timeline.' } },
       { name: 'fish_remember', description: { zh: '把一件事写进待整理记忆。', en: 'Write a note into the memory inbox.' } },

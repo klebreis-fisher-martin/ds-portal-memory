@@ -23,7 +23,7 @@ DSH 侧一个只读为主的插件，把记忆库解析成“库 → 四层 → 
 └─────────────────────────────────────────────────────────────────────────┘
               │ 只读扫描                            ▲ 只读接口
               ▼                                     │
-   %USERPROFILE%\.memory                 E:\projects\ds-supermemory\
+   %USERPROFILE%\.memory                 E:\projects\ds-portal-memory\
    （旧库，只读）                            ├─ memory\       新库 + catalog.json
                                              ├─ var\graph\    graph.json 缓存
                                              └─ var\logs\     运行日志

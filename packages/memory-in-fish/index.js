@@ -1,4 +1,4 @@
-// Memory in Fish · 鱼忆 — host half.
+// DS-Portal-memory · 鱼的百川记忆 — host half.
 //
 // 提供：
 //   GET  /heart_in_fish/api/status          健康检查
@@ -35,7 +35,7 @@ import { recall, rememberEntry, ensureToken, appendLog } from './lib/shared.mjs'
 
 export const name = 'memory-in-fish'
 
-const ROOT = process.env.HEART_IN_FISH_ROOT || 'E:\\projects\\ds-supermemory'
+const ROOT = process.env.HEART_IN_FISH_ROOT || 'E:\\projects\\ds-portal-memory'
 const GRAPH_FILE = join(ROOT, 'var', 'graph', 'graph.json')
 
 function sendJson(res, status, body) {
