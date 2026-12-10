@@ -2,7 +2,7 @@
   "name": "ds-portal-memory",
   "version": "0.7.9",
   "private": true,
-  "description": "DS-Portal-memory（鱼的百川记忆）— 一份纯 markdown 的长期记忆：DSH 插件、Coopanion 桌宠，以及任何能读文件或说 HTTP 的 agent 共用。",
+  "description": "鱼的百川记忆 · DS-Portal-memory — 纯 markdown 的多端长期记忆：DSH 插件、Coopanion 桌宠与任何能读文件或说 HTTP 的 agent 共用同一批文件。 / A human-readable markdown memory bank shared by DSH, a Coopanion desktop pet, and any AI agent that can read files or speak HTTP.",
   "type": "module",
   "engines": {
     "node": ">=22"
