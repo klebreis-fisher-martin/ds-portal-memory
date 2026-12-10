@@ -144,7 +144,7 @@
 
 ```bash
 # 从本地目录安装（开发）
-dsh plugin --profile desktop add link:E:\projects\ds-portal-memory\packages\memory-in-fish
+dsh plugin --profile desktop add github:klebreis-fisher-martin/ds-portal-memory#path:/packages/memory-in-fish
 ```
 
 装完**完全退出** DSH Desktop 再启动（bundle 行要重启才挂载），侧栏会出现 `memory-in-fish` 面板：

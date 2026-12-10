@@ -16,7 +16,7 @@
 ## 安装
 
 ```bash
-dsh plugin --profile desktop add <本仓库地址或 link:.../plugin>
+dsh plugin --profile desktop add github:klebreis-fisher-martin/ds-portal-memory#path:/packages/memory-in-fish
 ```
 
 装完完全退出 DSH Desktop 再启动。面板地址前缀 `/heart_in_fish`，跟随 DSH 实际监听端口。
