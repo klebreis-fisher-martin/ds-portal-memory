@@ -1,6 +1,6 @@
 {
   "name": "memory-in-fish",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "description": "DS-Portal-memory（鱼的百川记忆）· 分层、可读、可迁移的长期记忆；DSH 与 Coopanion 共用同一目录，其他 agent 走文件或本机 HTTP 接入。 / Layered, human-readable, portable long-term memory shared by DSH and Coopanion; other agents plug in through the same folder or a local HTTP API.",
   "type": "module",
   "main": "index.js",

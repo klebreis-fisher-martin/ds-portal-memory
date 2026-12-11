@@ -77,6 +77,14 @@ class FishMemoryWorld {
     return (this.opts.cfg && this.opts.cfg.tokenPath) || DEFAULT_TOKEN_PATH
   }
 
+  /**
+   * 调 DSH 侧接口。每条请求都带库令牌：DSH 的 exact 路由会做准入校验，
+   * 桌宠没有浏览器会话，只认 x-fish-token——读接口也一样。
+   */
+  async api(path, options = {}) {
+    return call(this.base, path, { ...options, token: options.token ?? readToken(this.tokenPath) })
+  }
+
   // 框架会调 start/stop；这个世界没有常驻连接，留空实现
   async start() {}
   async stop() {}
@@ -131,7 +139,7 @@ class FishMemoryWorld {
       error: '',
     }
     try {
-      const graph = await call(this.base, '/graph')
+      const graph = await this.api('/graph')
       const libs = Array.isArray(graph && graph.libraries) ? graph.libraries : []
       out.libraries = libs.map((lib) => ({
         id: lib.id,
@@ -146,7 +154,7 @@ class FishMemoryWorld {
       out.totals.edges = Array.isArray(graph && graph.edges) ? graph.edges.length : 0
       out.totals.cross = Array.isArray(graph && graph.crossEdges) ? graph.crossEdges.length : 0
       try {
-        out.health = await call(this.base, '/health')
+        out.health = await this.api('/health')
       } catch {
         out.health = null
       }
@@ -187,7 +195,7 @@ class FishMemoryWorld {
           const lib = String(args.library ?? '').trim()
           const limit = Math.min(10, Math.max(1, Number(args.limit) || 5))
           try {
-            const data = await call(self.base, `/recall?q=${encodeURIComponent(q)}${lib ? `&lib=${encodeURIComponent(lib)}` : ''}&limit=${limit}`)
+            const data = await self.api(`/recall?q=${encodeURIComponent(q)}${lib ? `&lib=${encodeURIComponent(lib)}` : ''}&limit=${limit}`)
             const hits = (data && data.hits) || []
             if (!hits.length) return `没找到和「${q}」相关的记忆。换个说法，或者用 portal_sessions 翻时间线。`
             const lines = hits.map((h, i) => {
@@ -233,7 +241,7 @@ class FishMemoryWorld {
             rel = `memory/libs/pet/summary/month/${month}.md`
           }
           try {
-            const data = await call(self.base, `/page?path=${encodeURIComponent(rel)}`)
+            const data = await self.api(`/page?path=${encodeURIComponent(rel)}`)
             return clip((data && data.text) || '（这页是空的）')
           } catch (error) {
             return offline(error.message)
@@ -257,14 +265,14 @@ class FishMemoryWorld {
           const day = String(args.day ?? '').trim()
           try {
             if (!day) {
-              const data = await call(self.base, '/sessions')
+              const data = await self.api('/sessions')
               if (!data || data.available === false) return '时间线还没建立。'
               const pages = Array.isArray(data.pages) ? data.pages : []
               const recent = pages.slice(-10).map((p) => (typeof p === 'string' ? p : p.day || p.date))
               return `共 ${data.days ?? pages.length} 天、${data.events ?? '?'} 条。最近的：${recent.filter(Boolean).join('、') || '（没有）'}`
             }
             if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return 'day 要给 YYYY-MM-DD。'
-            const data = await call(self.base, `/sessions?day=${day}`)
+            const data = await self.api(`/sessions?day=${day}`)
             return clip((data && data.text) || '（这天没有对话）')
           } catch (error) {
             return offline(error.message)
@@ -294,7 +302,7 @@ class FishMemoryWorld {
           const token = readToken(self.tokenPath)
           if (!token) return '本机没找到记忆库的令牌（var/token.txt），先让 DSH 那边生成一次。'
           try {
-            const data = await call(self.base, '/remember', {
+            const data = await self.api('/remember', {
               method: 'POST',
               token,
               body: {

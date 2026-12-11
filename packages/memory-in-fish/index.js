@@ -16,7 +16,14 @@
 //   GET  /heart_in_fish/api/health          记忆健康统计（只读）
 //   GET  /heart_in_fish/api/page?path=      读一页正文（给图谱双击/抽屉用）
 //   GET  /heart_in_fish/api/recall?q=       跨端检索（Coopanion 桌宠用，只读）
-//   POST /heart_in_fish/api/remember        跨端记一条（落 <lib>/inbox/，需 X-Fish-Token）
+//   POST /heart_in_fish/api/remember        跨端记一条（落 <lib>/inbox/，另需 X-Fish-Token）
+//   GET  /heart_in_fish/api/sessions?day=   对话时间线（探针索引 + 某天原文）
+//
+// 访问校验：exact 注册的路由比内核 /api 前缀更长，分发时先于 DSH 自己的准入
+// 检查执行，所以每条请求都要在这里补一次同样的询问——
+// `connection.requestRejection(request)`（或 `connection.admit`），
+// 与 /api 共用 Host/Origin 栅栏和浏览器登录态。没有浏览器会话的本机客户端
+// （Coopanion 桌宠、脚本）用库令牌兜底：`x-fish-token` 等于 var/token.txt。
 //
 // 另外把「记忆路由」（目录，不是内容）注入 system prompt：order 880，长度有预算。
 //
@@ -24,6 +31,7 @@
 
 import { readFile } from 'node:fs/promises'
 import { existsSync, readFileSync } from 'node:fs'
+import { timingSafeEqual } from 'node:crypto'
 import { join, resolve as resolvePath } from 'node:path'
 import { createLibrary, rebuildGraph, classifyText, movePage } from './lib/library-ops.mjs'
 import { resolveLibraries } from './lib/cli.mjs'
@@ -37,6 +45,13 @@ export const name = 'memory-in-fish'
 
 const ROOT = process.env.HEART_IN_FISH_ROOT || 'E:\\projects\\ds-portal-memory'
 const GRAPH_FILE = join(ROOT, 'var', 'graph', 'graph.json')
+const VERSION = (() => {
+  try {
+    return JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version
+  } catch {
+    return '0.0.0'
+  }
+})()
 
 function sendJson(res, status, body) {
   res.writeHead(status, {
@@ -78,7 +93,94 @@ function catalogPayload() {
   }
 }
 
+// ── 访问校验 ───────────────────────────────────────────────────────────────
+//
+// 这些路由是 webServer 的 exact 注册：它们比内核的 /api 前缀更长，分发时
+// 先于 DSH 自己的准入检查执行，所以「要不要放行」必须在这里自己问一次。
+// 问的是宿主的 connection 服务（与 /api 同一道闸）：
+//   requestRejection(request) → undefined 放行，401 = 没有登录态，403 = Host/Origin 不在信任范围。
+// 没有浏览器会话的本机客户端（Coopanion 桌宠、脚本）用库令牌兜底：
+//   x-fish-token 必须等于 <root>/var/token.txt。
+// 令牌是自定义请求头，跨站页面要带它得先过 preflight，而宿主不答 CORS，
+// 所以拿不到令牌的网页依旧进不来。
+
+const UNADMITTED_MESSAGE = {
+  401: '需要先登录 DSH，或带上 X-Fish-Token。 / Log in to DSH, or send X-Fish-Token.',
+  403: '这个请求来自不受信任的来源；本机客户端请带 X-Fish-Token。 / Untrusted origin; local clients must send X-Fish-Token.',
+}
+
+/** 在若干 ctx 作用域里找宿主的准入服务（inject 作用域优先，其次外层）。 */
+function connectionOf(contexts) {
+  for (const context of contexts) {
+    try {
+      const service = context?.get?.('connection')
+      if (service !== undefined && service !== null) return service
+    } catch {
+      /* 这个作用域看不到 connection：换下一个 */
+    }
+  }
+  return undefined
+}
+
+/** 问宿主放不放行；undefined = 放行，否则是要回给调用者的状态码。 */
+function hostRejection(contexts, req) {
+  const connection = connectionOf(contexts)
+  if (connection === undefined) {
+    // 没有准入服务就只认令牌：宁可少放行，也不把路由敞开。
+    return 403
+  }
+  try {
+    if (typeof connection.requestRejection === 'function') {
+      const rejection = connection.requestRejection(req)
+      return rejection === undefined || rejection === null ? undefined : Number(rejection) || 403
+    }
+    if (typeof connection.admit === 'function') {
+      const admission = connection.admit(req)
+      const rejection = admission && typeof admission === 'object' ? admission.rejection : undefined
+      return rejection === undefined ? undefined : Number(rejection) || 403
+    }
+  } catch {
+    // 校验器抛错 = 没有放行；放开会把宿主 bug 变成敞开的写接口。
+    return 403
+  }
+  return 403
+}
+
+/** 本机客户端兜底：请求头里的库令牌必须与 var/token.txt 完全一致。 */
+function tokenAllows(req) {
+  const provided = req.headers?.['x-fish-token']
+  if (typeof provided !== 'string' || provided === '') return false
+  let expected
+  try {
+    expected = ensureToken(ROOT)
+  } catch {
+    return false
+  }
+  const actual = Buffer.from(provided, 'utf8')
+  const wanted = Buffer.from(expected, 'utf8')
+  return actual.length === wanted.length && timingSafeEqual(actual, wanted)
+}
+
+/** true = 放行；false = 已经回好响应，handler 直接返回。 */
+function admit(contexts, req, res) {
+  const rejection = hostRejection(contexts, req)
+  if (rejection === undefined) return true
+  if (tokenAllows(req)) return true
+  sendJson(res, rejection, {
+    ok: false,
+    error: UNADMITTED_MESSAGE[rejection] ?? UNADMITTED_MESSAGE[403],
+  })
+  return false
+}
+
 export function apply(ctx) {
+  // 先把令牌准备好：桌宠/脚本的读请求也走令牌，别等第一次写入才生成。
+  try {
+    ensureToken(ROOT)
+  } catch {
+    /* 生成失败不影响同源面板（浏览器有会话） */
+  }
+
   // 自动归类：只追加，不改写已有页面；失败不打扰会话。
   installAutoClassify(ctx, ROOT, ctx.logger)
 
@@ -110,8 +212,18 @@ export function apply(ctx) {
   ctx.inject(['webServer'], (webCtx) => {
     const disposers = []
 
-    disposers.push(
+    // 统一闸门：16 条 exact 路由全部走这里，handler 本身不动。
+    const register = (definition) =>
       webCtx.webServer.register({
+        ...definition,
+        handler: (req, res) => {
+          if (!admit([webCtx, ctx], req, res)) return
+          return definition.handler(req, res)
+        },
+      })
+
+    disposers.push(
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/status',
         handler: async (_req, res) => {
@@ -120,7 +232,7 @@ export function apply(ctx) {
             sendJson(res, 200, {
               ok: true,
               plugin: name,
-              version: '0.7.3',
+              version: VERSION,
               root: ROOT,
               generatedAt: graph.generatedAt,
               libraries: graph.stats?.libraries ?? 0,
@@ -136,7 +248,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/graph',
         handler: async (_req, res) => {
@@ -150,7 +262,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/catalog',
         handler: async (_req, res) => {
@@ -164,7 +276,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/library',
         handler: async (req, res) => {
@@ -182,7 +294,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/classify',
         handler: async (req, res) => {
@@ -198,7 +310,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/graph/rebuild',
         handler: async (req, res) => {
@@ -213,7 +325,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/move',
         handler: async (req, res) => {
@@ -234,7 +346,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/inbox',
         handler: async (req, res) => {
@@ -259,7 +371,7 @@ export function apply(ctx) {
       }),
     )
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/state',
         handler: async (req, res) => {
@@ -279,7 +391,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/context',
         handler: async (req, res) => {
@@ -306,7 +418,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/settings',
         handler: async (req, res) => {
@@ -323,7 +435,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/health',
         handler: async (_req, res) => {
@@ -393,7 +505,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/page',
         handler: async (req, res) => {
@@ -413,7 +525,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/recall',
         handler: async (req, res) => {
@@ -438,7 +550,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/remember',
         handler: async (req, res) => {
@@ -459,7 +571,7 @@ export function apply(ctx) {
     )
 
     disposers.push(
-      webCtx.webServer.register({
+      register({
         kind: 'exact',
         path: '/heart_in_fish/api/sessions',
         handler: async (req, res) => {

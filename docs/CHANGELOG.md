@@ -1,5 +1,29 @@
 # CHANGELOG
 
+## [0.7.10 / world 0.2.2] — 2026-12-11 HTTP 路由补 DSH 访问校验
+
+- **安全修复：`/heart_in_fish/api/*` 的 16 条 exact 路由接入 DSH 准入检查。**
+  这些路由比内核 `/api` 前缀更长，webServer 分发时先于 DSH 自己的准入检查执行；
+  之前任何网页（无论 Host/Origin）发出的请求都能直接命中，等于绕过了 DSH 的
+  「只有已登录的 DSH 页面能调本机 API」这道闸。现在每条请求先调
+  `connection.requestRejection(request)`（宿主没有该方法时退回 `connection.admit`），
+  与 `/api` 共用同一道 Host/Origin 信任栅栏与浏览器登录态：
+  - 宿主的浏览器会话放行 → 通过；
+  - 否则 `x-fish-token` 等于 `var/token.txt`（本机桌宠/脚本的兜底）→ 通过；
+  - 都不满足 → `401`（无登录态）或 `403`（来源不受信 / 拿不到准入服务）。
+  - 校验器抛错、宿主没有 `connection` 服务时一律关闭（fail-closed），
+    不把宿主 bug 变成敞开的写接口。
+- **Coopanion world 0.2.2**：每个请求都带 `X-Fish-Token`（读也带）——桌宠没有浏览器会话，
+  令牌是它过准入检查的唯一凭证；`portal_remember` 仍单独带一次。
+- **令牌生成提前**：插件加载时即调用 `ensureToken()`，读请求不用等第一次写入。
+- **新增测试** `packages/memory-in-fish/test/gate.test.mjs`（`npm test`，12 项）：
+  放行、401/403、错令牌、校验器抛错、`admit` 两种返回、无服务、拒绝不泄漏数据、
+  16 条路由逐条验证已挂闸门。
+- 文档同步：`README.md`、`docs/API.md`（第 0 节重写为「访问校验与令牌」）、
+  `docs/ARCHITECTURE.md` 安全节、`coopanion-world/README.md`。
+- 版本：插件与根 `0.7.10`，world `0.2.2`；`dsh.engines.dsh` 仍为 `>=0.2.2-rc.5`
+  （`connection` 服务在 0.2.2 系列即可用，不需要 0.2.3）。
+
 ## [0.7.9] — 桌宠工具改名 portal_*
 
 - 桌宠侧四个工具由 `fish_recall / fish_summary / fish_sessions / fish_remember` 改为

@@ -10,7 +10,7 @@
 | `portal_recall` | 按关键词检索旧记忆 | `GET /heart_in_fish/api/recall` |
 | `portal_summary` | 读分层摘要（总览 / 某天 / 某月） | `GET /api/page` |
 | `portal_sessions` | 翻对话时间线（目录 / 某天原文） | `GET /api/sessions` |
-| `portal_remember` | 记一笔到待整理区 | `POST /api/remember`（需 `X-Fish-Token`） |
+| `portal_remember` | 记一笔到待整理区 | `POST /api/remember`（另需 `X-Fish-Token`） |
 
 她**不直接读写文件**：全部走 DSH 侧 memory-in-fish 插件暴露的本机接口，
 所以两边看到的是同一份 markdown（`E:\projects\ds-portal-memory\memory`）。
@@ -28,7 +28,7 @@
 ```
 
 - `baseUrl` 必须指向**当前** DSH 的端口（端口被钉在 43129；如果以后改了，这里跟着改）。
-- `tokenPath` 只在 `portal_remember` 时用；令牌由 DSH 侧第一次调用时自动写入 `var/token.txt`。
+- `tokenPath` 指向 DSH 侧生成的令牌文件；**每个请求都带 `X-Fish-Token`**（读也带），因为桌宠没有 DSH 的浏览器会话，要靠令牌过路由的准入检查。`portal_remember` 另外还会带一次。
 
 ## 装法
 

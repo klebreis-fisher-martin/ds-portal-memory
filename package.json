@@ -1,6 +1,6 @@
 {
   "name": "ds-portal-memory",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "private": true,
   "description": "鱼的百川记忆 · DS-Portal-memory — 纯 markdown 的多端长期记忆：DSH 插件、Coopanion 桌宠与任何能读文件或说 HTTP 的 agent 共用同一批文件。 / A human-readable markdown memory bank shared by DSH, a Coopanion desktop pet, and any AI agent that can read files or speak HTTP.",
   "type": "module",
@@ -8,6 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "test": "node --test \"packages/memory-in-fish/test/*.test.mjs\"",
     "graph": "node packages/memory-in-fish/lib/cli.mjs graph --write",
     "graph:check": "node packages/memory-in-fish/lib/cli.mjs graph --check",
     "stats": "node packages/memory-in-fish/lib/cli.mjs stats",

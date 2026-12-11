@@ -72,6 +72,6 @@ DSH 侧一个只读为主的插件，把记忆库解析成“库 → 四层 → 
 
 ## 安全
 
-- 所有 HTTP 只监听 127.0.0.1，无鉴权但仅本机可达；写接口（P8）额外要求 `X-Fish-Token`。
+- 所有 HTTP 只监听 127.0.0.1。exact 路由比内核 `/api` 前缀长，分发时先于宿主准入检查执行，所以插件自己对每条请求补一次 `connection.requestRejection` / `connection.admit`（与 DSH `/api` 同一道 Host/Origin 栅栏 + 浏览器登录态）；没有会话的本机客户端（桌宠、脚本）用 `X-Fish-Token` 兜底。两者都不满足回 401/403。
 - 不记录密钥；日志里路径也做归一化。
 - 备份目录 `var\backups\` 每次写入前自动保留上一版。

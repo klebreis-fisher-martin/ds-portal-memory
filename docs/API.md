@@ -3,15 +3,21 @@
 > 给"桌宠那一侧"看的契约。DSH 侧由 `memory-in-fish` 插件提供，地址跟随 DSH 实际监听端口（当前 `http://127.0.0.1:43129`）。
 > 数据本体是 `E:\projects\ds-portal-memory\memory\` 下的 markdown —— 接口只是读写它的一个薄层，双方看到的是**同一份文件**，不存在"两边各存一份"。
 
-## 0. 令牌
+## 0. 访问校验与令牌
 
-写入需要令牌，读取不需要。
+所有路由（读和写）都先过 DSH 的准入检查，规则与 DSH 自己的 `/api` 相同：
+
+1. `connection.requestRejection(request)` 放行 → 请求继续（浏览器带着 DSH 登录态、Host/Origin 在信任范围内）；
+2. 否则看 `x-fish-token`：必须等于 `var/token.txt` 的内容——这条给**没有浏览器会话的本机客户端**（Coopanion 桌宠、脚本）用；
+3. 两者都不满足 → `401`（没有登录态）或 `403`（来源不受信 / 插件拿不到准入服务）。
+
+令牌是本插件自己的兜底，和 DSH 的会话互不替代：
 
 ```text
-E:\projects\ds-portal-memory\var\token.txt     # 首次调用 /api/remember 时自动生成，32 位十六进制
+E:\projects\ds-portal-memory\var\token.txt     # 插件加载/首次写入时自动生成，32 位十六进制
 ```
 
-请求头：`x-fish-token: <token>`。令牌等同写权限，别放进日志或截图。
+请求头：`x-fish-token: <token>`。它是自定义头，跨站页面要带得先过 preflight，而宿主不答 CORS，所以拿不到令牌的网页进不来。令牌等同本机访问权限，别放进日志或截图。
 
 ## 1. 检索（只读）
 
@@ -58,6 +64,8 @@ content-type: application/json
 
 {"library":"life","title":"今天走了 8000 步","text":"傍晚绕操场走了四圈，风挺大。","tags":["日常"]}
 ```
+
+> 浏览器（有 DSH 登录态）调这个接口可以不带令牌；脚本/桌宠这类没有会话的客户端必须带，否则被准入检查拦下。
 
 返回：
 
@@ -128,18 +136,19 @@ Coopanion 的扩展体系里，这个库是一个 `kind: world` 的包：`E:\pro
 | `portal_recall` | `GET /api/recall?q=&lib=&limit=` |
 | `portal_summary` | `GET /api/page?path=memory/libs/pet/summary/...` |
 | `portal_sessions` | `GET /api/sessions`（目录）/ `?day=`（正文） |
-| `portal_remember` | `POST /api/remember`（必须带 `X-Fish-Token`，令牌读自 `var/token.txt`） |
+| `portal_remember` | `POST /api/remember`（另需 `X-Fish-Token`，令牌读自 `var/token.txt`） |
 
 - 安装/升级：改完源码后 `node scripts/install-coopanion-world.cjs` 只会写依赖与配置，**文件要手动同步**：
   `Copy-Item -Recurse -Force coopanion-world\* <extensions>\node_modules\cortico-world-fish-memory\`
 - 生效条件：**Coopanion 完全退出再启动**（ESM 模块不重启不生效）。
 - 失败降级：任何调用失败只返回「连不上 DSH 的记忆服务（原因）」，不抛异常、不影响她说话；她不会因此编造记忆。
 - 配置在 `config.json` 的 `worlds.fish-memory`：`baseUrl`（默认 `http://127.0.0.1:43129/heart_in_fish/api`）、`tokenPath`。
+- 桌宠对**每个**请求都带 `X-Fish-Token`（读也带）：它没有 DSH 的浏览器会话，靠令牌过准入检查。
 
 ## 7. 已知边界
 
 - 端口：DSH 的端口是启动参数 `--port 0` 分配的，已在 profile `cordis.patch.yml` 里钉死为 43129；若哪天被占用，DSH 会退到系统分配的端口，桌宠侧要能读 `/api/status` 重新发现（后续可加 mDNS/文件发现）。
-- 鉴权只有令牌，没有 TLS：仅限本机 loopback，别把 43129 暴露到局域网。
+- 鉴权两条腿：DSH 准入检查（Host/Origin 信任 + 浏览器登录态）与 `x-fish-token` 兜底；没有 TLS：仅限本机 loopback，别把 43129 暴露到局域网。
 - 跨端写入永远是"附录"：正式记忆的整理权在 DSH 侧的人（你）手里。
 
 ## 5. 对话时间线（只读）

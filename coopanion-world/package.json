@@ -1,6 +1,6 @@
 {
   "name": "cortico-world-fish-memory",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "description": "把 Coopanion 桌宠接到 DSH 的「鱼的百川记忆」记忆库：检索、摘要、时间线、记一笔，全部走本机 HTTP，与 DSH 共用同一份 markdown。",
   "license": "MIT",
