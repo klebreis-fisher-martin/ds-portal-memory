@@ -10,6 +10,7 @@
 - **五视图**：图谱 / 家族树 / 分层 / 索引 / 设置
 - **跨端共享**：Coopanion 桌宠的 `cortico-world-fish-memory` 走同一批 HTTP 接口读写同一批文件
 - **只读优先**：浏览不写盘；写入只进 `inbox/` 候选区
+- **定时刷新**：设置 `autoRefreshMinutes`（1–1440）后定时重建 `var/graph.json`；默认 0 关闭，只刷新派生图缓存
 
 完整说明、架构图与跨端接入见仓库根目录 [`README.md`](../../README.md)。
 

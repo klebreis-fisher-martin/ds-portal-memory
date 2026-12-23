@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [0.7.11 / world 0.2.2] — 2026-12-23 定时刷新图谱 + 准入接线补全
+
+- **新增自动刷新可视化**：设置项 `autoRefreshMinutes`（面板「设置 → 可视化」，或 `var/settings.json`），
+  范围 0–1440 分钟，默认 0（关闭）。大于 0 时插件每 60 秒检查一次，到点重建 `var/graph.json`；
+  首次启用时在第一次检查（≤1 分钟）刷新一次，之后按设置间隔重复。只写派生的图缓存，不改 `memory/` 页面，
+  也不导入外部来源；失败只记 warn，不影响其他路由。
+- **新增测试** `test/refresh.test.mjs`（默认关闭、0..1440 收敛、首次/间隔判定），`npm test` 共 15 项。
+- **准入接线补全**：exact 路由显式声明 `auth: 'anonymous'`，并把 `connection` 和
+  `connection.authentication` 一并放进 `ctx.inject([...])`。此前 DSH 0.3 下只注入 `webServer` 时，
+  `connection.authentication` 可能取不到（热重载后直接 401）；现在本机令牌与浏览器会话两条腿都稳定。
+- 文档同步：README、`packages/memory-in-fish/README.md`、本 CHANGELOG。
+
 ## [0.7.10 / world 0.2.2] — 2026-12-11 HTTP 路由补 DSH 访问校验
 
 - **安全修复：`/heart_in_fish/api/*` 的 16 条 exact 路由接入 DSH 准入检查。**

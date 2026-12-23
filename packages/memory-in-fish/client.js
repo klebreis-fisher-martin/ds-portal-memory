@@ -1217,6 +1217,12 @@ window.__ModuleLoader__.load({
           { key: 'weeklyReview', type: 'bool', title: '每周成长回顾', desc: '每周在追忆通道里说一次「这周记住了什么」（预留）' },
         ],
       },
+      {
+        title: '可视化',
+        rows: [
+          { key: 'autoRefreshMinutes', type: 'number', title: '自动刷新图谱（分钟）', desc: '0 = 关闭；大于 0 时按间隔重建 graph.json（只重扫现有文件，不导入外部来源）' },
+        ],
+      },
     ]
 
     function SettingsView({ settings, onPatch, health }) {

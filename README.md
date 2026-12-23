@@ -13,7 +13,7 @@
   <img alt="node" src="https://img.shields.io/badge/node-%3E%3D22-339933">
   <img alt="dsh plugin" src="https://img.shields.io/badge/DSH-plugin-43129?color=6aa9ff">
   <img alt="coopanion" src="https://img.shields.io/badge/Coopanion-world-FF7A6B">
-  <img alt="version" src="https://img.shields.io/badge/plugin-0.7.10-e3b341">
+  <img alt="version" src="https://img.shields.io/badge/plugin-0.7.11-e3b341">
 </p>
 
 ---
@@ -149,6 +149,8 @@ dsh plugin --profile desktop add github:klebreis-fisher-martin/ds-portal-memory#
 
 装完**完全退出** DSH Desktop 再启动（bundle 行要重启才挂载），侧栏会出现 `memory-in-fish` 面板：
 顶栏是你的库名 + 节点/边实时统计，右上角「重新扫描」会重建 `var/graph.json`。
+设置 →「可视化」里把「自动刷新图谱（分钟）」设为大于 0（1–1440）后，插件会按该间隔定时重建 `var/graph.json`；
+第一次启用会在下一次检查（≤1 分钟）刷新一次。它只重扫现有记忆文件，不会自动导入外部来源。
 
 地址约定：插件挂在 DSH 自己的 Web 服务器上，路径前缀 `/heart_in_fish`，跟随实际端口（本机钉在 `43129`）。
 自检：
@@ -165,7 +167,7 @@ curl http://127.0.0.1:43129/heart_in_fish/api/status
 | 家族树 | 它属于谁 | index 根 → 子页缩进树 |
 | 分层 | 它还重不重要 | L0–L3 分组、权重徽标 |
 | 索引 | 它都在哪 | 全库页面清单，点开即读 |
-| 设置 | 我想改什么 | 数据根目录、自动归类、标签 |
+| 设置 | 我想改什么 | 数据根目录、自动归类、标签、自动刷新图谱 |
 
 面板是只读优先的：浏览、搜索、读原文都不写盘；「建库 / 分类 / 搬家」这类写操作单独走 POST 接口。
 
@@ -245,7 +247,7 @@ tags: [calendar, ux]
 ## 开发
 
 ```bash
-npm test                 # node --test：HTTP 路由访问校验（放行/401/403/令牌/降级）
+npm test                 # node --test：HTTP 路由访问校验 + 自动刷新设置
 npm run graph            # 重建 var/graph.json
 npm run graph:check      # 只校验不写
 npm run stats            # 打印库/页/边统计
@@ -256,7 +258,7 @@ npm run import:sessions  # 增量同步 Coopanion 会话时间线
 
 ## 状态与边界
 
-- 当前 `0.7.10`：面板、分层/权重、自动归类、跨端只读 + 受控写入、会话时间线均已落地；HTTP 路由与 DSH 共用一套准入检查。
+- 当前 `0.7.11`：面板、分层/权重、自动归类、跨端只读 + 受控写入、会话时间线均已落地；HTTP 路由与 DSH 共用一套准入检查；新增可配置的图谱定时刷新（`autoRefreshMinutes`）。
 - **暂缓**（不删不做）：本地小模型改写语气（P5/P6）、受控写入的图形化审批（P8）。原因写在 `docs/PLAN.md` 附录。
 - 端口被占用时 DSH 会退到系统端口，桌宠侧需重新读 `/status` 发现 —— 目前靠配置，后续可做文件发现。
 - 仅限本机：没有 TLS，不要把 43129 暴露到局域网。

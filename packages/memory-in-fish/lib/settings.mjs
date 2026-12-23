@@ -26,6 +26,8 @@ export const DEFAULT_SETTINGS = {
   toneIntensity: 'low',
   // 回顾
   weeklyReview: true,
+  // 可视化：0 = 关闭；大于 0 时每隔 N 分钟重建一次 graph.json
+  autoRefreshMinutes: 0,
 }
 
 const BOOL_FIELDS = [
@@ -44,6 +46,7 @@ const NUMBER_FIELDS = {
   recallMinMinutes: { min: 1, max: 1440 },
   recallMaxMinutes: { min: 2, max: 2880 },
   recallPerSession: { min: 0, max: 20 },
+  autoRefreshMinutes: { min: 0, max: 1440 },
 }
 
 export function settingsFile(root) {

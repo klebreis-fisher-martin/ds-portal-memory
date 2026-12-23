@@ -36,6 +36,7 @@ import { join, resolve as resolvePath } from 'node:path'
 import { createLibrary, rebuildGraph, classifyText, movePage } from './lib/library-ops.mjs'
 import { resolveLibraries } from './lib/cli.mjs'
 import { installAutoClassify } from './lib/auto-classify.mjs'
+import { installAutoRefresh } from './lib/refresh.mjs'
 import { buildContext } from './lib/context.mjs'
 import { readState, writeState } from './lib/state.mjs'
 import { readSettings, writeSettings } from './lib/settings.mjs'
@@ -183,6 +184,8 @@ export function apply(ctx) {
 
   // 自动归类：只追加，不改写已有页面；失败不打扰会话。
   installAutoClassify(ctx, ROOT, ctx.logger)
+  // 定时刷新可视化：只重建派生图缓存，按 autoRefreshMinutes 设置执行。
+  installAutoRefresh(ctx, ROOT, ctx.logger)
 
   // 记忆路由注入：给「目录」不给「内容」，正文由模型按需 read。
   // 回调抛错会让整个 prompt 构建失败，所以全部吞掉，最差就是不注入。
@@ -209,13 +212,14 @@ export function apply(ctx) {
     ctx.logger?.warn?.(`memory-in-fish: 注册注入失败：${error instanceof Error ? error.message : String(error)}`)
   }
 
-  ctx.inject(['webServer'], (webCtx) => {
+  ctx.inject(['webServer', 'connection', 'connection.authentication'], (webCtx) => {
     const disposers = []
 
     // 统一闸门：16 条 exact 路由全部走这里，handler 本身不动。
     const register = (definition) =>
       webCtx.webServer.register({
         ...definition,
+        auth: 'anonymous',
         handler: (req, res) => {
           if (!admit([webCtx, ctx], req, res)) return
           return definition.handler(req, res)

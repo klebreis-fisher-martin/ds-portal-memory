@@ -1,7 +1,7 @@
 # 发布手册：把 heart_in_fish 传上 GitHub 并进 DSH 插件市场
 
 > 写给下一个执行者（人或 AI）。照顺序做即可；每一步都写了「怎么确认成功」，别跳过确认。
-> 最后更新：2026-12-09（0.7.9 版本，仓库结构迁到 `packages/memory-in-fish/` 之后）
+> 最后更新：2026-12-23（0.7.11：定时刷新图谱 + 准入接线补全；公开仓 `klebreis-fisher-martin/ds-portal-memory`，本地导出目录 `E:\deepseek\_pub\ds-supermemory`）
 
 ## 0. 仓库结构（先认清哪部分是"插件"）
 
@@ -17,19 +17,21 @@ heart_in_fish/
 市场 CI 只从 **仓库根** 或 `packages/` `plugins/` `apps/` 子包里找 `dsh.bundle`。
 所以插件必须在 `packages/memory-in-fish/`，不能留在根目录旁边随便一个目录名。
 
-## 1. 建仓并推送
+## 1. 更新公开仓库
+
+仓库已建好（`https://github.com/klebreis-fisher-martin/ds-portal-memory`），日常发布只改 `main` 后提交推送：
 
 ```powershell
-# 1) 先在 GitHub 网页建空仓库（不要勾 README / .gitignore / LICENSE）
-cd E:\projects\ds-portal-memory
-git remote add origin https://github.com/<你的账号>/heart_in_fish.git
+cd E:\deepseek\_pub\ds-supermemory
+git status
+git diff
+npm test --prefix packages/memory-in-fish
 git add -A
-git commit -m "chore: 发布准备（README / LICENSE / 图标 / 目录结构）"
-git branch -M main
-git push -u origin main
+git commit -m "feat: scheduled graph refresh (0.7.11)"
+git push origin main
 ```
 
-确认：`git remote -v` 指向你的仓库；网页上能看到 `packages/memory-in-fish/package.json`。
+确认：`git remote -v` 指向 `klebreis-fisher-martin/ds-portal-memory`；`git ls-remote origin main` 的 HEAD 与本地一致；网页上能看到 `packages/memory-in-fish/package.json`。
 
 > 账号名如果不是 `klebreis-fisher-martin`，全文替换（README、docs/market/*.yml、插件 package.json 的 repository/homepage/author 都要改）。
 
@@ -44,19 +46,21 @@ git push -u origin main
 不发 npm 时，用 Release 附件提供预构建 tarball，市场会展示"下载安装"而不是"从源码构建"：
 
 ```powershell
-cd E:\projects\ds-portal-memory\packages\memory-in-fish
-npm pack                       # 产出 memory-in-fish-0.7.9.tgz
+cd E:\deepseek\_pub\ds-supermemory\packages\memory-in-fish
+npm pack                       # 产出 memory-in-fish-0.7.11.tgz
+# 把 tgz 挪出仓库再上传，别提交进 Git
+Move-Item memory-in-fish-0.7.11.tgz E:\deepseek\_pub\release-assets\
 ```
 
 到 GitHub → Releases → Draft a new release：
-- tag: `v0.7.9`，标题 `memory-in-fish 0.7.9`
+- tag: `v0.7.11`，标题 `memory-in-fish 0.7.11`
 - 附件上传刚生成的 `.tgz`（**文件名带版本号**，配合钉死 tag 的 URL 不会腐烂）
-- 说明写 CHANGELOG 里 0.7.9 那段
+- 说明写 CHANGELOG 里 0.7.11 那段
 
 条目里的 tarball 字段（可选，加了更稳）：
 
 ```
-tarball: https://github.com/<账号>/heart_in_fish/releases/download/v0.7.9/memory-in-fish-0.7.9.tgz
+tarball: https://github.com/klebreis-fisher-martin/ds-portal-memory/releases/download/v0.7.11/memory-in-fish-0.7.11.tgz
 ```
 
 ## 4. 提交市场收录（awesome-dsh-plugin）
@@ -66,13 +70,13 @@ tarball: https://github.com/<账号>/heart_in_fish/releases/download/v0.7.9/memo
 一个 PR 只加一个文件，文件名由 url 的 slug 决定：
 
 ```powershell
-git clone https://github.com/<你的账号>/awesome-dsh-plugin.git
+git clone https://github.com/klebreis-fisher-martin/awesome-dsh-plugin.git
 cd awesome-dsh-plugin
-Copy-Item E:\projects\ds-portal-memory\docs\market\klebreis-fisher-martin__ds-portal-memory.yml data\plugins\
-git checkout -b add-heart-in-fish
+Copy-Item E:\deepseek\_pub\ds-supermemory\docs\market\klebreis-fisher-martin__ds-portal-memory.yml data\plugins\
+git checkout -b add-ds-portal-memory
 git add data/plugins/klebreis-fisher-martin__ds-portal-memory.yml
-git commit -m "Add klebreis-fisher-martin/heart_in_fish"
-git push -u origin add-heart-in-fish
+git commit -m "Add klebreis-fisher-martin/ds-portal-memory"
+git push -u origin add-ds-portal-memory
 ```
 
 然后开 PR。**不要手改 README**（它们由 `data/plugins/*.yml` 生成）。
@@ -111,8 +115,8 @@ npm publish --dry-run      # 确认 files 里带 src/ dist/ README.md
 ## 7. 发布后自检
 
 ```powershell
-curl http://127.0.0.1:43129/heart_in_fish/api/status
-# 期望：{"ok":true,"plugin":"memory-in-fish","version":"0.7.9",...}
+curl http://127.0.0.1:43129/heart_in_fish/api/status -H "x-fish-token: <token>"
+# 期望：{"ok":true,"plugin":"memory-in-fish","version":"0.7.11",...}
 ```
 
 - 面板五视图能开、能点、能搜
