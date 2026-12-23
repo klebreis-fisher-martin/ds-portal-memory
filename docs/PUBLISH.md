@@ -72,9 +72,9 @@ tarball: https://github.com/klebreis-fisher-martin/ds-portal-memory/releases/dow
 ```powershell
 git clone https://github.com/klebreis-fisher-martin/awesome-dsh-plugin.git
 cd awesome-dsh-plugin
-Copy-Item E:\deepseek\_pub\ds-supermemory\docs\market\klebreis-fisher-martin__ds-portal-memory.yml data\plugins\
+Copy-Item E:\deepseek\_pub\ds-supermemory\docs\market\klebreis-fisher-martin__ds-portal-memory--packages-memory-in-fish.yml data\plugins\
 git checkout -b add-ds-portal-memory
-git add data/plugins/klebreis-fisher-martin__ds-portal-memory.yml
+git add data/plugins/klebreis-fisher-martin__ds-portal-memory--packages-memory-in-fish.yml
 git commit -m "Add klebreis-fisher-martin/ds-portal-memory"
 git push -u origin add-ds-portal-memory
 ```
